@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Successful - Locus Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .gradient-bg { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+  </style>
+</head>
+<body class="min-h-screen gradient-bg flex items-center justify-center">
+  <div class="bg-white rounded-2xl p-8 shadow-2xl max-w-md text-center">
+    <div class="text-6xl mb-4">✅</div>
+    <h1 class="text-3xl font-bold text-gray-800 mb-2">Payment Successful!</h1>
+    <p class="text-gray-600 mb-6">Your USDC payment was processed via Locus Checkout.</p>
+    <div class="bg-green-50 rounded-lg p-4 mb-6">
+      <p class="text-sm text-green-700">Session ID: <span id="session-id" class="font-mono">...</span></p>
+    </div>
+    <a href="/" class="inline-block bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition">
+      ← Back to Demo
+    </a>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get('session_id') || 'N/A';
+    document.getElementById('session-id').textContent = sessionId;
+  </script>
+</body>
+</html>

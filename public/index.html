@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Locus Demo - AI Research Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://js.paywithlocus.com/checkout.js"></script>
+  <style>
+    .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .card { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); }
+    .pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+  </style>
+</head>
+<body class="min-h-screen gradient-bg">
+  <div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="text-center mb-12">
+      <h1 class="text-5xl font-bold text-white mb-4">🔬 AI Research Hub</h1>
+      <p class="text-xl text-white/80">Powered by Locus - Checkout + Wrapped APIs Demo</p>
+      <div class="mt-4 flex justify-center gap-4">
+        <span class="bg-white/20 text-white px-3 py-1 rounded-full text-sm">Firecrawl</span>
+        <span class="bg-white/20 text-white px-3 py-1 rounded-full text-sm">Exa Search</span>
+        <span class="bg-white/20 text-white px-3 py-1 rounded-full text-sm">Gemini AI</span>
+        <span class="bg-white/20 text-white px-3 py-1 rounded-full text-sm">IP Geolocation</span>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+      
+      <!-- Research with Checkout -->
+      <div class="card rounded-2xl p-6 shadow-xl">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-3xl">💳</span>
+          <div>
+            <h2 class="text-xl font-bold text-gray-800">Research + Checkout</h2>
+            <p class="text-sm text-gray-500">Pay $0.50 USDC for AI research</p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <input type="text" id="research-topic" placeholder="Enter a topic to research..." 
+            class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+          <input type="email" id="research-email" placeholder="Your email (for results)" 
+            class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+          <button onclick="startCheckout()" 
+            class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-3 rounded-lg font-semibold hover:opacity-90 transition">
+            Pay with Locus Checkout →
+          </button>
+        </div>
+        <p class="text-xs text-gray-400 mt-3 text-center">Uses Locus Checkout SDK for USDC payments</p>
+      </div>
+
+      <!-- Exa Search Demo -->
+      <div class="card rounded-2xl p-6 shadow-xl">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-3xl">🔍</span>
+          <div>
+            <h2 class="text-xl font-bold text-gray-800">Exa Neural Search</h2>
+            <p class="text-sm text-gray-500">AI-powered semantic search</p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <input type="text" id="search-query" placeholder="Search anything..." 
+            class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+          <button onclick="doSearch()" 
+            class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+            Search
+          </button>
+        </div>
+        <div id="search-results" class="mt-4 text-sm text-gray-600 max-h-40 overflow-y-auto"></div>
+      </div>
+
+      <!-- Gemini Chat Demo -->
+      <div class="card rounded-2xl p-6 shadow-xl">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-3xl">🤖</span>
+          <div>
+            <h2 class="text-xl font-bold text-gray-800">Gemini AI Chat</h2>
+            <p class="text-sm text-gray-500">Chat with Google's Gemini</p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <textarea id="chat-message" placeholder="Ask Gemini anything..." rows="2"
+            class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none resize-none"></textarea>
+          <button onclick="doChat()" 
+            class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+            Send Message
+          </button>
+        </div>
+        <div id="chat-response" class="mt-4 text-sm text-gray-600 max-h-40 overflow-y-auto"></div>
+      </div>
+
+      <!-- Firecrawl Scrape Demo -->
+      <div class="card rounded-2xl p-6 shadow-xl">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-3xl">🕷️</span>
+          <div>
+            <h2 class="text-xl font-bold text-gray-800">Firecrawl Scraper</h2>
+            <p class="text-sm text-gray-500">Extract content from any URL</p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <input type="url" id="scrape-url" placeholder="https://example.com" 
+            class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+          <button onclick="doScrape()" 
+            class="w-full bg-orange-600 text-white py-3 rounded-lg font-semibold hover:bg-orange-700 transition">
+            Scrape URL
+          </button>
+        </div>
+        <div id="scrape-results" class="mt-4 text-sm text-gray-600 max-h-40 overflow-y-auto"></div>
+      </div>
+
+      <!-- IP Geolocation Demo -->
+      <div class="card rounded-2xl p-6 shadow-xl">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-3xl">🌍</span>
+          <div>
+            <h2 class="text-xl font-bold text-gray-800">IP Geolocation</h2>
+            <p class="text-sm text-gray-500">Locate any IP address</p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <input type="text" id="ip-address" placeholder="8.8.8.8" value="8.8.8.8"
+            class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+          <button onclick="doIPLookup()" 
+            class="w-full bg-teal-600 text-white py-3 rounded-lg font-semibold hover:bg-teal-700 transition">
+            Lookup IP
+          </button>
+        </div>
+        <div id="ip-results" class="mt-4 text-sm text-gray-600"></div>
+      </div>
+
+      <!-- Email Validation Demo -->
+      <div class="card rounded-2xl p-6 shadow-xl">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-3xl">✉️</span>
+          <div>
+            <h2 class="text-xl font-bold text-gray-800">Email Validation</h2>
+            <p class="text-sm text-gray-500">Verify email deliverability</p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <input type="email" id="validate-email" placeholder="test@example.com" 
+            class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+          <button onclick="doEmailValidation()" 
+            class="w-full bg-pink-600 text-white py-3 rounded-lg font-semibold hover:bg-pink-700 transition">
+            Validate Email
+          </button>
+        </div>
+        <div id="email-results" class="mt-4 text-sm text-gray-600"></div>
+      </div>
+
+    </div>
+
+    <!-- Full Research Section -->
+    <div class="max-w-4xl mx-auto mt-8">
+      <div class="card rounded-2xl p-6 shadow-xl">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-3xl">🧪</span>
+          <div>
+            <h2 class="text-xl font-bold text-gray-800">Full Research Pipeline</h2>
+            <p class="text-sm text-gray-500">Combines Exa Search + Firecrawl + Gemini AI</p>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <input type="text" id="full-research-topic" placeholder="Enter a research topic..." 
+            class="flex-1 px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+          <button onclick="doFullResearch()" 
+            class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition">
+            Research
+          </button>
+        </div>
+        <div id="full-research-results" class="mt-4 text-sm text-gray-700"></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center mt-12 text-white/60 text-sm">
+      <p>Built with <a href="https://paywithlocus.com" class="underline">Locus</a> - AI Agent Payment Infrastructure</p>
+      <p class="mt-1">Checkout SDK + Wrapped APIs (Firecrawl, Exa, Gemini, IP Geolocation, Email Validation)</p>
+    </footer>
+  </div>
+
+  <script>
+    const API_BASE = '';
+
+    async function startCheckout() {
+      const topic = document.getElementById('research-topic').value;
+      const email = document.getElementById('research-email').value;
+      
+      if (!topic) return alert('Please enter a research topic');
+      
+      try {
+        const res = await fetch(`${API_BASE}/api/checkout/create`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic, email })
+        });
+        const data = await res.json();
+        
+        if (data.data?.checkoutUrl) {
+          window.location.href = data.data.checkoutUrl;
+        } else if (data.data?.id) {
+          // Use Locus Checkout SDK
+          LocusCheckout.redirectToCheckout({ sessionId: data.data.id });
+        } else {
+          alert('Checkout created! Session: ' + JSON.stringify(data));
+        }
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    async function doSearch() {
+      const query = document.getElementById('search-query').value;
+      const resultsDiv = document.getElementById('search-results');
+      if (!query) return;
+      
+      resultsDiv.innerHTML = '<p class="pulse">Searching...</p>';
+      try {
+        const res = await fetch(`${API_BASE}/api/demo/search`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query })
+        });
+        const data = await res.json();
+        
+        if (data.success && data.data?.results) {
+          resultsDiv.innerHTML = data.data.results.map(r => 
+            `<div class="mb-2 p-2 bg-gray-50 rounded"><a href="${r.url}" target="_blank" class="text-blue-600 hover:underline font-medium">${r.title || r.url}</a></div>`
+          ).join('');
+        } else {
+          resultsDiv.innerHTML = `<pre class="bg-gray-50 p-2 rounded overflow-x-auto">${JSON.stringify(data, null, 2)}</pre>`;
+        }
+      } catch (e) {
+        resultsDiv.innerHTML = `<p class="text-red-500">${e.message}</p>`;
+      }
+    }
+
+    async function doChat() {
+      const message = document.getElementById('chat-message').value;
+      const responseDiv = document.getElementById('chat-response');
+      if (!message) return;
+      
+      responseDiv.innerHTML = '<p class="pulse">Thinking...</p>';
+      try {
+        const res = await fetch(`${API_BASE}/api/demo/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message })
+        });
+        const data = await res.json();
+        
+        const content = data.data?.choices?.[0]?.message?.content || data.data?.content || JSON.stringify(data);
+        responseDiv.innerHTML = `<div class="bg-gray-50 p-3 rounded whitespace-pre-wrap">${content}</div>`;
+      } catch (e) {
+        responseDiv.innerHTML = `<p class="text-red-500">${e.message}</p>`;
+      }
+    }
+
+    async function doScrape() {
+      const url = document.getElementById('scrape-url').value;
+      const resultsDiv = document.getElementById('scrape-results');
+      if (!url) return;
+      
+      resultsDiv.innerHTML = '<p class="pulse">Scraping...</p>';
+      try {
+        const res = await fetch(`${API_BASE}/api/demo/scrape`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        const data = await res.json();
+        
+        const content = data.data?.markdown?.substring(0, 500) || JSON.stringify(data).substring(0, 500);
+        resultsDiv.innerHTML = `<div class="bg-gray-50 p-3 rounded whitespace-pre-wrap text-xs">${content}...</div>`;
+      } catch (e) {
+        resultsDiv.innerHTML = `<p class="text-red-500">${e.message}</p>`;
+      }
+    }
+
+    async function doIPLookup() {
+      const ip = document.getElementById('ip-address').value;
+      const resultsDiv = document.getElementById('ip-results');
+      if (!ip) return;
+      
+      resultsDiv.innerHTML = '<p class="pulse">Looking up...</p>';
+      try {
+        const res = await fetch(`${API_BASE}/api/demo/ip/${ip}`);
+        const data = await res.json();
+        
+        if (data.success && data.data) {
+          const d = data.data;
+          resultsDiv.innerHTML = `
+            <div class="bg-gray-50 p-3 rounded">
+              <p><strong>IP:</strong> ${d.ip_address}</p>
+              <p><strong>Location:</strong> ${d.city}, ${d.region}, ${d.country}</p>
+              <p><strong>Coordinates:</strong> ${d.latitude}, ${d.longitude}</p>
+              <p><strong>ISP:</strong> ${d.connection?.isp_name || 'N/A'}</p>
+            </div>
+          `;
+        } else {
+          resultsDiv.innerHTML = `<pre class="bg-gray-50 p-2 rounded text-xs">${JSON.stringify(data, null, 2)}</pre>`;
+        }
+      } catch (e) {
+        resultsDiv.innerHTML = `<p class="text-red-500">${e.message}</p>`;
+      }
+    }
+
+    async function doEmailValidation() {
+      const email = document.getElementById('validate-email').value;
+      const resultsDiv = document.getElementById('email-results');
+      if (!email) return;
+      
+      resultsDiv.innerHTML = '<p class="pulse">Validating...</p>';
+      try {
+        const res = await fetch(`${API_BASE}/api/demo/validate-email`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        
+        if (data.success && data.data) {
+          const d = data.data;
+          const valid = d.deliverability === 'DELIVERABLE';
+          resultsDiv.innerHTML = `
+            <div class="bg-gray-50 p-3 rounded">
+              <p><strong>Email:</strong> ${d.email}</p>
+              <p><strong>Valid:</strong> <span class="${valid ? 'text-green-600' : 'text-red-600'}">${valid ? '✓ Yes' : '✗ No'}</span></p>
+              <p><strong>Deliverability:</strong> ${d.deliverability}</p>
+              <p><strong>Quality Score:</strong> ${d.quality_score || 'N/A'}</p>
+            </div>
+          `;
+        } else {
+          resultsDiv.innerHTML = `<pre class="bg-gray-50 p-2 rounded text-xs">${JSON.stringify(data, null, 2)}</pre>`;
+        }
+      } catch (e) {
+        resultsDiv.innerHTML = `<p class="text-red-500">${e.message}</p>`;
+      }
+    }
+
+    async function doFullResearch() {
+      const topic = document.getElementById('full-research-topic').value;
+      const resultsDiv = document.getElementById('full-research-results');
+      if (!topic) return;
+      
+      resultsDiv.innerHTML = '<p class="pulse">🔍 Searching → 🕷️ Scraping → 🤖 Analyzing...</p>';
+      try {
+        const res = await fetch(`${API_BASE}/api/research`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic })
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+          let html = `<div class="space-y-3">`;
+          html += `<div class="font-semibold text-purple-700">📚 Sources:</div>`;
+          html += `<ul class="list-disc ml-5">`;
+          data.sources.forEach(s => {
+            html += `<li><a href="${s.url}" target="_blank" class="text-blue-600 hover:underline">${s.title || s.url}</a></li>`;
+          });
+          html += `</ul>`;
+          html += `<div class="font-semibold text-purple-700 mt-4">🧠 AI Summary:</div>`;
+          html += `<div class="bg-gray-50 p-4 rounded whitespace-pre-wrap">${data.summary}</div>`;
+          html += `</div>`;
+          resultsDiv.innerHTML = html;
+        } else {
+          resultsDiv.innerHTML = `<pre class="bg-gray-50 p-2 rounded">${JSON.stringify(data, null, 2)}</pre>`;
+        }
+      } catch (e) {
+        resultsDiv.innerHTML = `<p class="text-red-500">${e.message}</p>`;
+      }
+    }
+  </script>
+</body>
+</html>
